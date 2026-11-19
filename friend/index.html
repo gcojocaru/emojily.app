@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Served at https://emojily.app/friend. An invite link ends in #code.key, which browsers never
+     send to a server, so this page hands it to the app and keeps nothing. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6760365865">
+  <title>Best Friend on Emojily</title>
+  <style>
+    body { font: 17px/1.5 -apple-system, system-ui, sans-serif; text-align: center; margin: 15vh 24px 0; color: #1c1c1e; background: #fff; }
+    @media (prefers-color-scheme: dark) { body { color: #f2f2f7; background: #000; } }
+    .emoji { font-size: 64px; }
+    a { display: block; max-width: 320px; margin: 12px auto; padding: 14px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    .open { background: #6c5ce7; color: #fff; }
+    .get { color: inherit; border: 1px solid currentColor; }
+  </style>
+</head>
+<body>
+  <div class="emoji">🫶</div>
+  <h1>You're invited</h1>
+  <p>A friend wants to share today's mood with you on Emojily.</p>
+  <a class="open" id="open" href="everydayemoji://best-friend">Open in Emojily</a>
+  <a class="get" href="https://apps.apple.com/app/id6760365865">Get Emojily first</a>
+  <p><small>New to Emojily? Install it, then come back and tap Open.</small></p>
+  <script>
+    document.getElementById('open').href += location.hash;
+  </script>
+</body>
+</html>
