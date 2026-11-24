@@ -45,7 +45,7 @@
                     <div class="hero-highlights">
                         <div class="highlight-chip">
                             <span>Effective date</span>
-                            <strong>March 20, 2026</strong>
+                            <strong>November 24, 2026</strong>
                         </div>
                         <div class="highlight-chip">
                             <span>Service</span>
@@ -80,7 +80,7 @@
                             <li>The operating system you use on your mobile device.</li>
                         </ul>
                         <p>The Application does not gather precise information about the location of your mobile device.</p>
-                        <p>The Application does not use Artificial Intelligence (AI) technologies to process your data or provide features.</p>
+                        <p><strong>On-device intelligence:</strong> Where Apple Intelligence is available, the Application uses Apple's on-device language model to write the short lines it shows after you log a mood and in your weekly summary. This happens entirely on your device: your entries are not sent to the Service Provider or to any third party for it, and the Service Provider does not use them to train any model.</p>
                         <p>
                             The Service Provider may use the information you provided to contact you from time to time to provide you
                             with important information, required notices, and marketing promotions.
@@ -93,16 +93,49 @@
                     </section>
 
                     <section class="policy-section">
+                        <h2>Best Friend</h2>
+                        <p>
+                            Best Friend is optional. When you invite someone or accept an invite, the Application creates an
+                            anonymous account for your device on Google Firebase, a service run by Google, and stores there:
+                        </p>
+                        <ul>
+                            <li>A random account identifier, with no name, email address or phone number.</li>
+                            <li>Which account you are paired with.</li>
+                            <li>Your device's notification token, so your friend's phone can let yours know when they log.</li>
+                            <li>The date of each day you share, so a new day can be told from the last.</li>
+                            <li>Your shared mood for the day, encrypted as described below.</li>
+                        </ul>
+                        <p>
+                            Your mood, its time and the name you type, plus your tags and note when you turn them on, are encrypted
+                            on your device with a key that only your phone and your friend's phone hold. The key travels in the
+                            invite link and is never sent to the server, so neither the Service Provider nor Google can read what
+                            you share. Past days and moments are never shared. The data is stored in the European Union (Belgium).
+                        </p>
+                        <p>
+                            To check that requests come from the genuine Application, it uses Apple's App Attest through Firebase
+                            App Check. If you never use Best Friend, no account is created for you.
+                        </p>
+                        <p>
+                            An invite nobody accepts is deleted after a week. Leaving Best Friend deletes the pairing and both
+                            people's shared days from the server, and Erase All Data in the Application also deletes the account.
+                        </p>
+                    </section>
+
+                    <section class="policy-section">
                         <h2>Third Party Access</h2>
                         <p>
                             Only aggregated, anonymized data is periodically transmitted to external services to aid the Service
-                            Provider in improving the Application and their service. The Service Provider may share your information
-                            with third parties in the ways that are described in this privacy statement.
+                            Provider in improving the Application and their service. If you use Best Friend, the data described
+                            above is stored with Google Firebase. The Service Provider may share your information with third
+                            parties in the ways that are described in this privacy statement.
                         </p>
                         <p class="subheading">Third-party privacy policy</p>
                         <ul>
                             <li>
                                 <a href="https://amplitude.com/privacy" target="_blank" rel="noopener noreferrer">Amplitude</a>
+                            </li>
+                            <li>
+                                <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Google Firebase</a>
                             </li>
                         </ul>
                         <p>The Service Provider may disclose User Provided and Automatically Collected Information:</p>
@@ -160,7 +193,7 @@
                             any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to
                             consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
                         </p>
-                        <p>This privacy policy is effective as of March 20, 2026.</p>
+                        <p>This privacy policy is effective as of November 24, 2026.</p>
                     </section>
 
                     <section class="policy-section">
