@@ -463,7 +463,7 @@ p {
 
 /* ─── Mood light ────────────────────────────────────────────────────────── */
 
-/* MoodAurora: blurred blobs in mood colours, drifting slowly. Not clipped —
+/* The app's CelebrationAurora: blurred blobs in mood colours, drifting slowly. Not clipped —
    a blur cut off at a box's edge shows the box. */
 .aurora {
     position: absolute;
@@ -1735,4 +1735,376 @@ p {
     border-top: 1px solid var(--hairline);
     color: var(--muted);
     font-size: 15px;
+}
+
+/* ─── iPhone Duo ────────────────────────────────────────────────────────── */
+
+/* Drawn to iPhone Duo's real size: 84 × 118 mm closed, 165 × 118 mm open, one --u per mm, in
+   3D: each half is a slab of titanium with glass on its faces, the hinge tabs and buttons
+   where Apple's photos put them, and the cameras on the back. Open, it lies wide, as Apple
+   shows it, with Emojily's landscape layout across the crease.
+
+   Two numbers drive it. --spin turns the closed phone round from its back (1) to its outer
+   display (0); --fold opens it, 0 closed to 1 open. Scrolling into the section pins the phone
+   and plays both, and scrolling back plays them in reverse. Without scroll-driven animation
+   it plays once, timed, when revealed; with Reduce Motion it is simply open. The hinge-side
+   corners and bezels grow with the fold, so the closed phone is a whole rounded phone and
+   nothing snaps on the way. */
+@property --fold {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+@property --spin {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+.duo-stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    isolation: isolate;
+    margin-top: clamp(32px, 5vw, 56px);
+}
+
+.duo {
+    --u: calc(min(560px, 100vw - 48px) / 165);
+    --pad: calc(2.4 * var(--u));
+    --r: calc(11 * var(--u));
+    --sr: calc(8.8 * var(--u));
+    --sw: calc(165 * var(--u) - 2 * var(--pad));
+    /* Each half's thickness, and the sliver of frame that shows round the glass. */
+    --t: calc(4.6 * var(--u));
+    --rim: calc(0.55 * var(--u));
+    --frame: linear-gradient(135deg, #d4d6db, #7d8088 38%, #b9bcc2 62%, #6f727a);
+    --fold: 1;
+    --spin: 0;
+    --closed: calc(1 - var(--fold));
+    --hr: calc(var(--closed) * var(--r));
+    --hsr: calc(var(--closed) * var(--sr));
+    /* 0 at rest, 1 halfway: the lift, tilt and light peak mid-move. */
+    --moving: sin(calc(var(--fold) * 180deg));
+    --turning: sin(calc(var(--spin) * 180deg));
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(165 * var(--u));
+    height: calc(128 * var(--u));
+    perspective: calc(420 * var(--u));
+}
+
+/* Its shadow on the ground: the closed phone's, widening to the open one's. */
+.duo-ground {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc((0.52 + 0.48 * var(--fold)) * 160 * var(--u));
+    height: calc(9 * var(--u));
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--shadow-strong), transparent);
+    filter: blur(calc(2.5 * var(--u)));
+    opacity: calc(0.85 - 0.35 * var(--moving));
+}
+
+/* Closed, the right half sits centred and turns about its own middle; it slides aside as the
+   left half swings out. */
+.duo-body {
+    position: relative;
+    display: flex;
+    width: calc(165 * var(--u));
+    height: calc(118 * var(--u));
+    transform-style: preserve-3d;
+    transform-origin: calc(50% + var(--closed) * 25%) 50%;
+    translate: calc(var(--closed) * -25%) 0;
+    transform:
+        rotateX(calc(var(--turning) * 8deg + var(--moving) * 14deg))
+        rotateY(calc(var(--spin) * -160deg))
+        scale(calc(1 + var(--moving) * 0.05));
+}
+
+/* The hinge's tabs, where it meets the top and bottom edges, halfway through the body. Closed,
+   the hinge is the spine and they would stick out past it, so they show only once it is
+   nearly flat. */
+.duo-body::before,
+.duo-body::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: calc(10 * var(--u));
+    height: calc(0.9 * var(--u));
+    translate: -50% 0;
+    transform: translateZ(calc(var(--t) / -2));
+    background: var(--frame);
+    filter: brightness(0.8);
+    opacity: clamp(0, calc((var(--fold) - 0.85) * 7), 1);
+}
+
+.duo-body::before { top: calc(-0.9 * var(--u) - var(--rim)); border-radius: var(--u) var(--u) 0 0; }
+.duo-body::after { bottom: calc(-0.9 * var(--u) - var(--rim)); border-radius: 0 0 var(--u) var(--u); }
+
+.duo-half {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Swings on the hinge, so closed it lies on top of the right half, glass to glass. A pixel
+   wider so, open, its picture overlaps the right half's and no seam shows between them. */
+.duo-left {
+    width: calc(50% + 1px);
+    margin-right: -1px;
+    transform: rotateY(calc(var(--closed) * 180deg));
+    transform-origin: right center;
+}
+
+/* The titanium between the two faces: twelve layers through the thickness, a hair larger than
+   the glass so the frame rims it. */
+.duo-slab {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.duo-slab span {
+    position: absolute;
+    inset: calc(-1 * var(--rim));
+    background: var(--frame);
+    transform: translateZ(calc((var(--i) + 0.5) * var(--t) / -12));
+}
+
+.duo-left .duo-slab span {
+    right: calc(-1 * var(--closed) * var(--rim));
+    border-radius: calc(var(--r) + var(--rim)) calc(var(--hr) + var(--closed) * var(--rim)) calc(var(--hr) + var(--closed) * var(--rim)) calc(var(--r) + var(--rim));
+}
+
+.duo-right .duo-slab span {
+    left: calc(-1 * var(--closed) * var(--rim));
+    border-radius: calc(var(--hr) + var(--closed) * var(--rim)) calc(var(--r) + var(--rim)) calc(var(--r) + var(--rim)) calc(var(--hr) + var(--closed) * var(--rim));
+}
+
+/* Buttons, halfway through the right half's edge: two on top and the side button, so the
+   closed phone keeps them. */
+.duo-right .duo-slab::before,
+.duo-right .duo-slab::after {
+    content: "";
+    position: absolute;
+    background: var(--frame);
+    filter: brightness(0.85);
+    transform: translateZ(calc(var(--t) / -2));
+}
+
+.duo-right .duo-slab::before {
+    top: calc(-1 * var(--u) - var(--rim));
+    left: calc(37 * var(--u));
+    width: calc(10.8 * var(--u));
+    height: var(--u);
+    border-radius: var(--u) var(--u) 0 0;
+    box-shadow: calc(13.4 * var(--u)) 0 0 #9a9da4;
+}
+
+.duo-right .duo-slab::after {
+    top: calc(33 * var(--u));
+    right: calc(-1 * var(--u) - var(--rim));
+    width: var(--u);
+    height: calc(18.5 * var(--u));
+    border-radius: 0 var(--u) var(--u) 0;
+}
+
+.duo-face {
+    position: absolute;
+    inset: 0;
+    padding: var(--pad);
+    background: var(--bezel);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.duo-left .duo-front {
+    padding-right: calc(var(--closed) * var(--pad));
+    border-radius: var(--r) var(--hr) var(--hr) var(--r);
+}
+
+.duo-right .duo-front {
+    padding-left: calc(var(--closed) * var(--pad));
+    border-radius: var(--hr) var(--r) var(--r) var(--hr);
+}
+
+/* The back of each half: the outer display on the left, the cameras on the right. */
+.duo-back {
+    transform: rotateY(180deg) translateZ(var(--t));
+    border-radius: var(--r);
+}
+
+.duo-rear {
+    padding: 0;
+    background: linear-gradient(160deg, #e3e5e8, #c7cacf 55%, #d6d8dc);
+}
+
+/* The camera plateau, raised off the back glass. */
+.duo-camera {
+    position: absolute;
+    top: calc(6 * var(--u));
+    left: calc(6 * var(--u));
+    display: grid;
+    gap: calc(2.2 * var(--u));
+    padding: calc(2.4 * var(--u));
+    border-radius: calc(7 * var(--u));
+    background: linear-gradient(160deg, #eef0f2, #c4c7cc);
+    box-shadow: 0 calc(0.6 * var(--u)) calc(1.6 * var(--u)) rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    transform: translateZ(calc(0.8 * var(--u)));
+}
+
+/* The Apple logo, centred on the back glass, polished against its frosted finish. */
+.duo-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(13 * var(--u));
+    height: calc(13 * var(--u));
+    translate: -50% -50%;
+    fill: #aeb2b8;
+    filter: drop-shadow(0 0 calc(0.3 * var(--u)) rgba(255, 255, 255, 0.7));
+}
+
+.duo-camera i {
+    width: calc(9 * var(--u));
+    height: calc(9 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, #4a5470 0 12%, #10131a 30% 58%, #2b2f38 62%);
+    box-shadow: 0 0 0 calc(0.7 * var(--u)) #9fa3aa, 0 0 0 calc(1.2 * var(--u)) #e8eaed;
+}
+
+.duo-camera b {
+    justify-self: center;
+    width: calc(2.6 * var(--u));
+    height: calc(2.6 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7df, #d8cfa8);
+}
+
+.duo-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-2);
+}
+
+.duo-left .duo-front .duo-screen { border-radius: var(--sr) var(--hsr) var(--hsr) var(--sr); }
+.duo-right .duo-front .duo-screen { border-radius: var(--hsr) var(--sr) var(--sr) var(--hsr); }
+.duo-back .duo-screen { border-radius: var(--sr); }
+
+/* The whole open display, of which each half shows its own half. */
+.duo-inner {
+    position: absolute;
+    top: 0;
+    width: var(--sw);
+    height: 100%;
+}
+
+.duo-left .duo-inner {
+    left: 0;
+    /* While the door swings it is out of focus, and sharpens as it lies flat, as on Apple's
+       iPhone Duo page. */
+    filter: blur(calc(var(--closed) * 1.6 * var(--u)));
+}
+.duo-right .duo-inner { right: 0; }
+
+.duo-screen img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+}
+
+.duo-back img { object-position: top center; }
+
+/* Light that sweeps across the glass while it moves, and shade that deepens on both inner
+   halves as they close toward each other. */
+.duo-screen::before,
+.duo-front .duo-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.duo-screen::before {
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.4) 50%, transparent 62%) no-repeat;
+    background-size: 300% 100%;
+    background-position: calc(var(--fold) * 100%) 0;
+    opacity: max(var(--moving), var(--turning));
+}
+
+.duo-left .duo-front .duo-screen::after {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.5), transparent 70%);
+    opacity: var(--closed);
+}
+
+.duo-right .duo-front .duo-screen::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 70%);
+    opacity: var(--closed);
+}
+
+/* Shown from behind, at an angle that shows the edge; turned round to the outer display; then
+   opened. */
+@keyframes duo-unfold {
+    0%,
+    6% {
+        --spin: 1;
+        --fold: 0;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+    }
+
+    38% {
+        --spin: 0;
+        --fold: 0;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    84%,
+    100% {
+        --spin: 0;
+        --fold: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Pinned in the middle of the window while the next stretch of scrolling plays it, as
+       Apple's product pages do; it scrolls on once open. */
+    @supports (animation-timeline: view()) {
+        .duo-track {
+            height: 240svh;
+            view-timeline: --duo-track block;
+        }
+
+        .duo-stage {
+            position: sticky;
+            top: max(84px, 50svh - min(560px, 100vw - 48px) * 64 / 165);
+        }
+
+        .duo {
+            animation: duo-unfold linear both;
+            animation-timeline: --duo-track;
+            animation-range: contain 0% contain 100%;
+        }
+    }
+
+    @supports not (animation-timeline: view()) {
+        .duo {
+            transition:
+                --spin 1s cubic-bezier(0.45, 0, 0.3, 1) 0.3s,
+                --fold 1.4s cubic-bezier(0.45, 0, 0.25, 1) 1.2s;
+        }
+
+        .js .duo-stage:not(.is-visible) .duo {
+            --spin: 1;
+            --fold: 0;
+        }
+    }
 }

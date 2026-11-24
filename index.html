@@ -19,18 +19,18 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://emojily.app/">
-    <meta property="og:title" content="Emojily — One emoji. Every day.">
+    <meta property="og:title" content="Emojily — Every mood. As it comes.">
     <meta property="og:description" content="The one-tap mood journal for iPhone. Log how you feel in a tap, watch your month fill in, and get it back as a story at the end of every month.">
     <meta property="og:image" content="https://emojily.app/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Emojily — One emoji. Every day. The one-tap mood journal for iPhone.">
+    <meta property="og:image:alt" content="Emojily — Every mood. As it comes. The one-tap mood journal for iPhone.">
     <meta property="og:site_name" content="Emojily">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Emojily — One emoji. Every day.">
+    <meta name="twitter:title" content="Emojily — Every mood. As it comes.">
     <meta name="twitter:description" content="The one-tap mood journal for iPhone. Log how you feel in a tap and watch your month fill in.">
     <meta name="twitter:image" content="https://emojily.app/og-image.png">
 
@@ -77,9 +77,9 @@
 
             <div class="wrap hero-grid">
                 <div class="hero-text">
-                    <span class="chip">✨ New in 1.5 — your month, as a story</span>
-                    <h1 class="display">One emoji.<br><span class="gradient-ink">Every day.</span></h1>
-                    <p class="lead">Emojily is the mood journal that takes one tap. Pick the face that fits today, add a tag or a few words if you like — and watch your month fill in.</p>
+                    <span class="chip">✨ New in 1.6 — several moods a day</span>
+                    <h1 class="display">Every mood.<br><span class="gradient-ink">As it comes.</span></h1>
+                    <p class="lead">Emojily is the mood journal that takes one tap. Pick the face that fits today, add a tag or a few words if you like — and log again whenever your mood changes. Watch your month fill in.</p>
                     <div class="hero-actions">
                         <a class="store-badge" href="https://apps.apple.com/app/emojily-feel-reflect-track/id6760365865" aria-label="Download Emojily on the App Store">
                             <picture>
@@ -98,7 +98,7 @@
 
                 <div class="hero-visual">
                     <div class="phone">
-                        <img src="./img/app/today.webp" alt="Emojily's Today screen: “How did today feel?” above twelve emoji moods — Happy, Calm, Sad, Angry, Confident, Neutral, Crying, Nervous, Grateful, Touched, Tired and Overwhelmed." width="720" height="1564" fetchpriority="high">
+                        <img src="./img/app/today.webp" alt="Emojily's Today screen: today's mood, Joyful, tagged Friends with the note “A long, easy call with Ana.”, with two more moments of the day stacked under it — Interesting and Anxious — and “How are you now?” to add another." width="720" height="1564" fetchpriority="high">
                     </div>
                     <div class="float float-1" aria-hidden="true"><div class="tile mood-excited">😊</div></div>
                     <div class="float float-2" aria-hidden="true"><div class="tile mood-calm">😌</div></div>
@@ -182,7 +182,6 @@
         <section class="section" id="features">
             <div class="wrap feature">
                 <div class="feature-copy reveal">
-                    <span class="chip">✨ New in 1.5</span>
                     <h2 class="section-title">Your month,<br>as a story.</h2>
                     <p class="lead">When a month ends, Emojily turns it into a full-screen story you tap through — your most-felt mood, your longest streak, the shape of your week and your top three on the podium. Built from your own days, and ready to share as a video.</p>
                     <ul class="checks">
@@ -211,7 +210,6 @@
         <section class="section">
             <div class="wrap feature flip">
                 <div class="feature-copy reveal">
-                    <span class="chip">✨ New in 1.5</span>
                     <h2 class="section-title">Log from wherever you are.</h2>
                     <p class="lead">Tap a mood right on your Home Screen widget and it's saved — Emojily doesn't even need to open. Or reach today's picker from Control Center, the Action button or Siri.</p>
                     <ul class="checks">
@@ -287,9 +285,43 @@
                             <img src="./img/app/search.webp" alt="Search for “Work”: twelve days tagged Work or mentioning it, each with its mood, date and note — Peaceful, Strong, Steady, Heavy, Anxious." width="720" height="1564" loading="lazy">
                         </div>
                         <div class="copy">
-                            <span class="chip">New in 1.5</span>
                             <h3>Find any day</h3>
                             <p>Search every note, mood and tag. That week work got heavy? It's one search away.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- iPhone Duo -->
+        <section class="section" id="duo">
+            <div class="wrap">
+                <div class="section-head center reveal">
+                    <span class="eyebrow">Ready for iPhone Duo</span>
+                    <h2 class="section-title">Unfold it. Emojily opens up too.</h2>
+                    <p class="lead">On iPhone Duo's open display, History puts the day you picked right beside its month, and Today, Insights and Settings settle into a comfortable column instead of stretching edge to edge.</p>
+                </div>
+
+                <div class="duo-track">
+                    <div class="duo-stage reveal">
+                        <div class="aurora" aria-hidden="true">
+                            <span style="--mood: var(--calm); --size: 360px; top: 0; left: 18%;"></span>
+                            <span style="--mood: var(--excited); --size: 320px; bottom: 0; right: 18%; --dx: -40px;"></span>
+                        </div>
+                        <div class="duo" id="duo-device">
+                            <div class="duo-ground" aria-hidden="true"></div>
+                            <div class="duo-body">
+                                <div class="duo-half duo-left">
+                                    <div class="duo-slab" aria-hidden="true"></div>
+                                    <div class="duo-face duo-front"><div class="duo-screen"><div class="duo-inner"><img src="./img/app/duo-calendar.webp" alt="" width="1040" height="732" loading="lazy"></div></div></div>
+                                    <div class="duo-face duo-back"><div class="duo-screen"><img src="./img/app/duo-today.webp" alt="Folded: Emojily's Today screen on iPhone Duo's outer display, today's mood Joyful with two more moments under it." width="1040" height="1478" loading="lazy"></div></div>
+                                </div>
+                                <div class="duo-half duo-right">
+                                    <div class="duo-slab" aria-hidden="true"></div>
+                                    <div class="duo-face duo-front"><div class="duo-screen"><div class="duo-inner"><img src="./img/app/duo-calendar.webp" alt="Unfolded: the History calendar for April 2026 on iPhone Duo's open display, with Wednesday, April 1 — Peaceful, tagged Exercise — shown beside the month." width="1040" height="732" loading="lazy"></div></div></div>
+                                    <div class="duo-face duo-back duo-rear" aria-hidden="true"><span class="duo-camera"><i></i><i></i><b></b></span><svg class="duo-logo" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -620,6 +652,16 @@
             }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
             document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
         })();
+
+        // The Duo's body: each half's thickness drawn as a stack of frame layers.
+        document.querySelectorAll('.duo-slab').forEach(function (slab) {
+            for (var i = 0; i < 12; i++) {
+                var layer = document.createElement('span');
+                layer.style.setProperty('--i', i);
+                slab.appendChild(layer);
+            }
+        });
+
     </script>
 </body>
 </html>
