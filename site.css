@@ -1070,11 +1070,68 @@ p {
     text-align: center;
 }
 
+/* Best Friend: the friend's notification, and the widget with both moods. */
+.friend-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #21304f;
+    box-shadow: 0 6px 16px rgba(33, 48, 79, 0.12);
+}
+.friend-alert img {
+    flex: none;
+    border-radius: 9px;
+}
+.friend-alert strong {
+    display: block;
+    font-size: 14px;
+}
+.friend-alert span {
+    font-size: 14px;
+}
+.friend-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(10 * var(--u));
+}
+.friend-pair > div {
+    display: grid;
+    justify-items: center;
+    gap: calc(4 * var(--u));
+    padding: calc(12 * var(--u)) calc(8 * var(--u));
+    border-radius: calc(18 * var(--u));
+    background: color-mix(in srgb, var(--mood) 18%, transparent);
+}
+.friend-pair .face {
+    font-size: calc(40 * var(--u));
+    line-height: 1.1;
+}
+.friend-pair strong {
+    font-size: calc(16 * var(--u));
+}
+.friend-pair small {
+    font-size: calc(13 * var(--u));
+    font-weight: 700;
+    color: #8a97b0;
+}
+
 @media (prefers-color-scheme: dark) {
     .homescreen {
         background:
             radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.12), transparent 42%),
             linear-gradient(155deg, #3a4a7a 0%, #4d3f7a 42%, #7a3f5c 78%, #7a5a42 100%);
+    }
+
+    .friend-alert {
+        background: rgba(30, 33, 42, 0.9);
+        color: #ebedf5;
+    }
+
+    .friend-pair small {
+        color: #738099;
     }
 
     .widget {
