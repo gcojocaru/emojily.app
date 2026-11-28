@@ -77,7 +77,7 @@
 
             <div class="wrap hero-grid">
                 <div class="hero-text">
-                    <span class="chip">✨ New in 1.6 — several moods a day</span>
+                    <span class="chip">✨ New in 1.7 — share today with a best friend</span>
                     <h1 class="display">Every mood.<br><span class="gradient-ink">As it comes.</span></h1>
                     <p class="lead">Emojily is the mood journal that takes one tap. Pick the face that fits today, add a tag or a few words if you like — and log again whenever your mood changes. Watch your month fill in.</p>
                     <div class="hero-actions">
@@ -211,8 +211,9 @@
             <div class="wrap feature flip">
                 <div class="feature-copy reveal">
                     <h2 class="section-title">Log from wherever you are.</h2>
-                    <p class="lead">Tap a mood right on your Home Screen widget and it's saved — Emojily doesn't even need to open. Or reach today's picker from Control Center, the Action button or Siri.</p>
+                    <p class="lead">Tap a mood right on the daily reminder or your Home Screen widget and it's saved — Emojily doesn't even need to open. Or reach today's picker from Control Center, the Action button or Siri.</p>
                     <ul class="checks">
+                        <li><span><strong>The daily reminder</strong> — tap a mood on the notification, on iPhone or Apple Watch.</span></li>
                         <li><span><strong>Home Screen widget</strong> — tap to log, and see your week at a glance.</span></li>
                         <li><span><strong>Control Center and the Action button</strong> — straight to today's picker.</span></li>
                         <li><span><strong>Lock Screen and StandBy</strong> — today's mood where you'll see it.</span></li>
@@ -263,6 +264,47 @@
             </div>
         </section>
 
+        <!-- Best Friend -->
+        <section class="section" id="best-friend">
+            <div class="wrap feature">
+                <div class="feature-copy reveal">
+                    <h2 class="section-title">Share today<br>with a best friend.</h2>
+                    <p class="lead">Invite one person. You'll each see the other's mood for today, and get a notification when they log. Past days stay yours.</p>
+                    <ul class="checks">
+                        <li><span><strong>Just today</strong> — the emoji and its time. Your tags and note only if you turn them on.</span></li>
+                        <li><span><strong>Sealed on your iPhone</strong> — encrypted so only the two of you can read it. Not even we can.</span></li>
+                        <li><span><strong>A widget for two</strong> — both of today's moods, side by side on your Home Screen.</span></li>
+                        <li><span><strong>Free for both of you</strong> — and either of you can leave at any time.</span></li>
+                    </ul>
+                </div>
+                <div class="feature-visual reveal">
+                    <div class="aurora" aria-hidden="true">
+                        <span style="--mood: var(--calm); --size: 320px; top: 0; left: 8%;"></span>
+                        <span style="--mood: var(--excited); --size: 280px; bottom: 0; right: 8%; --dx: -30px;"></span>
+                    </div>
+                    <div class="homescreen" role="img" aria-label="Illustration of Best Friend: a notification that says “Your best friend just logged. How about you?”, and the Best Friend widget showing your mood, Joyful at 9:41, beside Ana's, Peaceful at 8:15.">
+                        <div class="friend-alert">
+                            <img src="./img/icon-256.png" alt="" width="38" height="38">
+                            <div><strong>Emojily</strong><span>Your best friend just logged. How about you?</span></div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-head">
+                                <span class="widget-title">BEST FRIEND</span>
+                                <span class="widget-icon">
+                                    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="11" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1.5 13.5c.6-2.4 2.1-3.6 4-3.6s3.4 1.2 4 3.6M10 10.1c1.9-.3 3.6.8 4.3 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                </span>
+                            </div>
+                            <div class="friend-pair">
+                                <div class="mood-excited"><span class="face">😊</span><strong>You</strong><small>9:41</small></div>
+                                <div class="mood-calm"><span class="face">😌</span><strong>Ana</strong><small>8:15</small></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="visual-note">Shown as an illustration. Your friend's name is the one they choose.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Calendar and search -->
         <section class="section">
             <div class="wrap">
@@ -277,7 +319,7 @@
                         </div>
                         <div class="copy">
                             <h3>Your month at a glance</h3>
-                            <p>Every day wears the face you picked. Tap one for its tags and note, or share the whole month as an image.</p>
+                            <p>Every day wears the face you picked. Tap one for its tags and note, switch to Year in Pixels to see the whole year, or share either as an image.</p>
                         </div>
                     </div>
                     <div class="pair-item reveal">
@@ -408,7 +450,7 @@
                             <div><h3>Apple Health, if you like</h3><p>Save each mood to Health as a State of Mind. Off until you turn it on.</p></div>
                         </div>
                     </div>
-                    <p class="privacy-note">Emojily collects anonymous usage analytics to improve the app. They never include what you write. The details are in the <a href="./privacy-policy.html">privacy policy</a>.</p>
+                    <p class="privacy-note">Emojily collects anonymous usage analytics to improve the app. They never include what you write. Best Friend, if you use it, shares only today's mood with one person, encrypted so that just the two of you can read it. The details are in the <a href="./privacy-policy.html">privacy policy</a>.</p>
                 </div>
             </div>
         </section>
@@ -481,6 +523,7 @@
                             <li><span>Daily check-ins with tags and notes</span></li>
                             <li><span>Calendar and search</span></li>
                             <li><span>Widgets, Control Center and Siri</span></li>
+                            <li><span>Best Friend — today's mood, shared with one person</span></li>
                             <li><span>Your latest monthly recap, shared as a video</span></li>
                             <li><span>App Lock, Apple Health and reminders</span></li>
                             <li><span>3 custom moods and tags, and 1 goal</span></li>
@@ -512,7 +555,7 @@
                 <div class="faq">
                     <details class="card reveal">
                         <summary>Is Emojily free?</summary>
-                        <div><p>Yes. Logging, the calendar, search, widgets, reminders and your latest monthly recap are all free, with no ads. Premium adds full Insights, the weekly summary, every past recap, data export and more custom moods, tags and goals.</p></div>
+                        <div><p>Yes. Logging, the calendar, search, widgets, reminders, Best Friend and your latest monthly recap are all free, with no ads. Premium adds full Insights, the weekly summary, every past recap, data export and more custom moods, tags and goals.</p></div>
                     </details>
                     <details class="card reveal">
                         <summary>Do I need an account?</summary>
@@ -520,11 +563,15 @@
                     </details>
                     <details class="card reveal">
                         <summary>Where is my data stored?</summary>
-                        <div><p>Your journal — moods, tags and notes — lives on your iPhone and in your private iCloud database. There's no Emojily server holding it.</p><p>To improve the app, Emojily collects anonymous usage analytics. They never include what you write. The details are in the <a href="./privacy-policy.html">privacy policy</a>.</p></div>
+                        <div><p>Your journal — moods, tags and notes — lives on your iPhone and in your private iCloud database. There's no Emojily server holding it. If you use Best Friend, only today's mood is shared, encrypted on your iPhone so that just the two of you can read it.</p><p>To improve the app, Emojily collects anonymous usage analytics. They never include what you write. The details are in the <a href="./privacy-policy.html">privacy policy</a>.</p></div>
                     </details>
                     <details class="card reveal">
                         <summary>Can I log without opening the app?</summary>
-                        <div><p>Yes. Tap a mood on the Home Screen widget and it's saved on the spot, or ask Siri: “Log my mood in Emojily.” The Control Center control and the Action button open straight to today's picker.</p></div>
+                        <div><p>Yes. Tap a mood on the daily reminder, on iPhone or Apple Watch, or on the Home Screen widget, and it's saved on the spot. Or ask Siri: “Log my mood in Emojily.” The Control Center control and the Action button open straight to today's picker.</p></div>
+                    </details>
+                    <details class="card reveal">
+                        <summary>What does my best friend see?</summary>
+                        <div><p>Today's emoji, the time you logged it and the name you choose — your tags and note only if you turn them on. Never your past days or the day's other moments. It's encrypted on your iPhone, so not even Emojily can read it, and either of you can leave at any time.</p></div>
                     </details>
                     <details class="card reveal">
                         <summary>Which iPhones does it run on?</summary>
@@ -615,7 +662,7 @@
             "name": "Gheorghe Cojocaru"
         },
         "inLanguage": ["en", "ca", "de", "es", "fr", "it", "nl", "pl", "pt-BR", "ro", "ru", "sv", "tr", "uk"],
-        "featureList": "One-tap mood logging, Mood calendar, Monthly recap stories, Recap video sharing, History search, Interactive Home Screen widgets, Control Center control, Siri and Shortcuts, Lock Screen and StandBy widgets, Pattern highlights, Weekly summary, Mood goals and streaks, Streak protection, App Lock, Apple Health State of Mind, Custom moods and tags, Data export, 14 languages"
+        "featureList": "One-tap mood logging, Logging from the reminder on iPhone and Apple Watch, Best Friend mood sharing, Mood calendar, Year in Pixels, Monthly recap stories, Recap video sharing, History search, Interactive Home Screen widgets, Control Center control, Siri and Shortcuts, Lock Screen and StandBy widgets, Pattern highlights, Weekly summary, Mood goals and streaks, Streak protection, App Lock, Apple Health State of Mind, Custom moods and tags, Data export, 14 languages"
     }
     </script>
     <script type="application/ld+json">
@@ -623,10 +670,11 @@
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": "Is Emojily free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Logging, the calendar, search, widgets, reminders and your latest monthly recap are all free, with no ads. Premium adds full Insights, the weekly summary, every past recap, data export and more custom moods, tags and goals."}},
+            {"@type": "Question", "name": "Is Emojily free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Logging, the calendar, search, widgets, reminders, Best Friend and your latest monthly recap are all free, with no ads. Premium adds full Insights, the weekly summary, every past recap, data export and more custom moods, tags and goals."}},
             {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There's nothing to sign up for. Emojily keeps your journal in your own iCloud, so it's there when you move to a new iPhone."}},
-            {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Your journal — moods, tags and notes — lives on your iPhone and in your private iCloud database. There's no Emojily server holding it. To improve the app, Emojily collects anonymous usage analytics. They never include what you write."}},
-            {"@type": "Question", "name": "Can I log without opening the app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap a mood on the Home Screen widget and it's saved on the spot, or ask Siri: “Log my mood in Emojily.” The Control Center control and the Action button open straight to today's picker."}},
+            {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Your journal — moods, tags and notes — lives on your iPhone and in your private iCloud database. There's no Emojily server holding it. If you use Best Friend, only today's mood is shared, encrypted on your iPhone so that just the two of you can read it. To improve the app, Emojily collects anonymous usage analytics. They never include what you write."}},
+            {"@type": "Question", "name": "Can I log without opening the app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap a mood on the daily reminder, on iPhone or Apple Watch, or on the Home Screen widget, and it's saved on the spot. Or ask Siri: “Log my mood in Emojily.” The Control Center control and the Action button open straight to today's picker."}},
+            {"@type": "Question", "name": "What does my best friend see?", "acceptedAnswer": {"@type": "Answer", "text": "Today's emoji, the time you logged it and the name you choose — your tags and note only if you turn them on. Never your past days or the day's other moments. It's encrypted on your iPhone, so not even Emojily can read it, and either of you can leave at any time."}},
             {"@type": "Question", "name": "Which iPhones does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "Any iPhone with iOS 26 or later. The sentences about your week and your day need an iPhone with Apple Intelligence, set to English."}},
             {"@type": "Question", "name": "Does it work with Apple Health?", "acceptedAnswer": {"@type": "Answer", "text": "If you'd like it to. Emojily can save each mood to Apple Health as a State of Mind. It only ever writes to Health, never reads from it, and it's off until you turn it on."}},
             {"@type": "Question", "name": "Can I delete a day, or everything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Delete any day from the calendar, or erase everything from Settings. Erasing removes your journal from every device signed in to your iCloud."}},
